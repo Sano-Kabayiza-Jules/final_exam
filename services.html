@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | SHODWE Barbershop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d4af37;
+            --secondary: #1a1a1a;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --text: #333;
+            --text-light: #777;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #f5f5f5;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background-color: var(--secondary);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Services Hero */
+        .services-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .services-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        /* Services Content */
+        .services-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        
+        .services-intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .services-intro h2 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .services-intro p {
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .service-content p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .service-features {
+            margin-top: 15px;
+            padding-left: 20px;
+        }
+        
+        .service-features li {
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+        
+        .booking-cta {
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary);
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        
+        .footer p {
+            color: #bbb;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">SHODWE</a>
+            <ul class="nav-links">
+                <li><a href="barbershop.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Services Hero -->
+    <section class="services-hero">
+        <div>
+            <h1>OUR SERVICES</h1>
+            <p>Premium grooming services tailored to your individual style</p>
+        </div>
+    </section>
+
+    <!-- Services Content -->
+    <div class="services-container">
+        <div class="services-intro">
+            <h2>WHAT WE OFFER</h2>
+            <p>At SHODWE Barbershop, we offer a comprehensive range of grooming services designed to meet all your needs. From classic cuts to modern styles, our skilled barbers use only the finest products to ensure you leave looking and feeling your best.</p>
+        </div>
+        
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Classic Haircut">
+                </div>
+                <div class="service-content">
+                    <h3>CLASSIC HAIRCUT</h3>
+                    <p>A precision haircut tailored to your facial structure and personal style, using traditional barbering techniques.</p>
+                    <ul class="service-features">
+                        <li>Consultation with your barber</li>
+                        <li>Shampoo & conditioning</li>
+                        <li>Precision cutting</li>
+                        <li>Style finishing</li>
+                    </ul>
+                    <p class="price">$35 - $50</p>
+                </div>
+            </div>
+            
+            <!-- Service 2 -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Straight Razor Shave">
+                </div>
+                <div class="service-content">
+                    <h3>STRAIGHT RAZOR SHAVE</h3>
+                    <p>The ultimate traditional shaving experience with hot towels, premium shaving cream, and a straight razor finish.</p>
+                    <ul class="service-features">
+                        <li>Hot towel treatment</li>
+                        <li>Premium shaving cream</li>
+                        <li>Straight razor shave</li>
+                        <li>Cooling aftershave</li>
+                    </ul>
+                    <p class="price">$40</p>
+                </div>
+            </div>
+            
+            <!-- Service 3 -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Beard Trim">
+                </div>
+                <div class="service-content">
+                    <h3>BEARD TRIM & SHAPE</h3>
+                    <p>Expert beard shaping and trimming to maintain your desired look with clean, sharp lines.</p>
+                    <ul class="service-features">
+                        <li>Beard consultation</li>
+                        <li>Precision trimming</li>
+                        <li>Neckline cleanup</li>
+                        <li>Beard oil application</li>
+                    </ul>
+                    <p class="price">$25</p>
+                </div>
+            </div>
+            
+            <!-- Service 4 -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Hair Coloring">
+                </div>
+                <div class="service-content">
+                    <h3>HAIR COLORING</h3>
+                    <p>Professional hair coloring services to cover grays, add highlights, or completely transform your look.</p>
+                    <ul class="service-features">
+                        <li>Color consultation</li>
+                        <li>Gray coverage</li>
+                        <li>Highlights/lowlights</li>
+                        <li>Full color transformation</li>
+                    </ul>
+                    <p class="price">$60 - $100</p>
+                </div>
+            </div>
+            
+            <!-- Service 5 -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1581403341630-a6e0b9d2d257?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Hot Towel Treatment">
+                </div>
+                <div class="service-content">
+                    <h3>HOT TOWEL TREATMENT</h3>
+                    <p>A relaxing facial treatment with steamed towels to open pores, followed by a deep cleanse and moisturizer.</p>
+                    <ul class="service-features">
+                        <li>Steamed towel application</li>
+                        <li>Deep pore cleansing</li>
+                        <li>Facial massage</li>
+                        <li>Moisturizer finish</li>
+                    </ul>
+                    <p class="price">$30</p>
+                </div>
+            </div>
+            
+            <!-- Service 6 -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Kids Cut">
+                </div>
+                <div class="service-content">
+                    <h3>KIDS CUT (12 & UNDER)</h3>
+                    <p>Specialized haircuts for young gentlemen in a comfortable, fun environment.</p>
+                    <ul class="service-features">
+                        <li>Child-friendly atmosphere</li>
+                        <li>Gentle shampoo</li>
+                        <li>Precision cutting</li>
+                        <li>Style of choice</li>
+                    </ul>
+                    <p class="price">$25</p>
+                </div>
+            </div>
+            
+            <!-- Service 7 -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1596703263825-0c9f3a3de8a4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Hair Treatment">
+                </div>
+                <div class="service-content">
+                    <h3>HAIR & SCALP TREATMENT</h3>
+                    <p>Specialized treatment for dry scalp, dandruff, or hair damage with premium products.</p>
+                    <ul class="service-features">
+                        <li>Scalp analysis</li>
+                        <li>Deep cleansing</li>
+                        <li>Treatment mask</li>
+                        <li>Moisturizing finish</li>
+                    </ul>
+                    <p class="price">$45</p>
+                </div>
+            </div>
+            
+            <!-- Service 8 -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1583864697784-a0efc8379f70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Hair Styling">
+                </div>
+                <div class="service-content">
+                    <h3>HAIR STYLING</h3>
+                    <p>Professional styling for special occasions or everyday wear with premium products.</p>
+                    <ul class="service-features">
+                        <li>Shampoo & blow dry</li>
+                        <li>Professional styling</li>
+                        <li>Product application</li>
+                        <li>Style maintenance tips</li>
+                    </ul>
+                    <p class="price">$30</p>
+                </div>
+            </div>
+            
+            <!-- Service 9 -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Beard Coloring">
+                </div>
+                <div class="service-content">
+                    <h3>BEARD COLORING</h3>
+                    <p>Professional beard coloring to cover grays or enhance your natural beard color.</p>
+                    <ul class="service-features">
+                        <li>Color consultation</li>
+                        <li>Gray coverage</li>
+                        <li>Natural-looking results</li>
+                        <li>Beard conditioning</li>
+                    </ul>
+                    <p class="price">$35</p>
+                </div>
+            </div>
+            
+            <!-- Service 10 -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Executive Package">
+                </div>
+                <div class="service-content">
+                    <h3>EXECUTIVE PACKAGE</h3>
+                    <p>Our premium package combining haircut, shave, and facial treatment for the complete grooming experience.</p>
+                    <ul class="service-features">
+                        <li>Precision haircut</li>
+                        <li>Straight razor shave</li>
+                        <li>Hot towel treatment</li>
+                        <li>Beard trim & shape</li>
+                        <li>Scalp massage</li>
+                    </ul>
+                    <p class="price">$90</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="booking-cta">
+            <a href="barbershop.html#booking" class="btn">BOOK AN APPOINTMENT</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div>
+            <p>SHODWE BARBERSHOP - WHERE STYLE MEETS PRECISION</p>
+            <div class="footer-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <div class="copyright">
+                <p>&copy; <script>document.write(new Date().getFullYear())</script> SHODWE Barbershop. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

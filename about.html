@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About SHODWE Barbershop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d4af37;
+            --secondary: #1a1a1a;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --text: #333;
+            --text-light: #777;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #f5f5f5;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background-color: var(--secondary);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* About Hero */
+        .about-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1589984662646-e7b2e4962f18?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .about-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        /* About Content */
+        .about-content {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        
+        .about-section {
+            margin-bottom: 60px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .about-section h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .about-section h2::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .about-section p {
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .mission, .vision {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .mission h3, .vision h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        
+        .footer p {
+            color: #bbb;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">SHODWE</a>
+            <ul class="nav-links">
+                <li><a href="barbershop.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div>
+            <h1>OUR STORY</h1>
+            <p>Discover the tradition and passion behind SHODWE Barbershop</p>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <div class="about-content">
+        <section class="about-section">
+            <h2>ABOUT US</h2>
+            <p>Founded in 2012, SHODWE Barbershop has grown from a small neighborhood shop to one of the most respected barbershops in the city. Our journey began with a simple idea: to create a space where men could experience traditional barbering with modern techniques.</p>
+            <p>What started as a single-chair operation has now expanded to a full-service barbershop with a team of skilled professionals. Over the years, we've served thousands of clients, each leaving with not just a haircut, but an experience to remember.</p>
+            
+            <div class="mission-vision">
+                <div class="mission">
+                    <h3>OUR MISSION</h3>
+                    <p>To provide exceptional grooming services that enhance our clients' confidence and style while preserving the art and tradition of barbering. We commit to using quality products, maintaining the highest hygiene standards, and delivering personalized service to every client.</p>
+                </div>
+                <div class="vision">
+                    <h3>OUR VISION</h3>
+                    <p>To be recognized as the premier barbershop destination where style meets precision. We aim to expand our services while maintaining the intimate, personalized experience that has become our hallmark, eventually becoming a nationally recognized brand in men's grooming.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2>OUR VALUES</h2>
+            <p>At SHODWE, we operate based on core principles that guide every interaction and service we provide:</p>
+            <p><strong>Quality:</strong> We use only premium products and tools to ensure the best results for our clients.</p>
+            <p><strong>Tradition:</strong> We honor the timeless techniques of barbering while incorporating modern styles.</p>
+            <p><strong>Community:</strong> We believe in building relationships, not just providing services.</p>
+            <p><strong>Innovation:</strong> We continuously improve our skills and services to stay at the forefront of men's grooming.</p>
+            <p><strong>Integrity:</strong> We conduct our business with honesty and transparency in all dealings.</p>
+        </section>
+
+        <section class="about-section">
+            <h2>OUR BARBERS</h2>
+            <p>Our team consists of professionally trained barbers who are passionate about their craft. Each barber at SHODWE undergoes rigorous training in both classic and contemporary techniques to ensure they can deliver the perfect cut for every client.</p>
+            <p>We invest in continuous education for our team, sending them to workshops and training sessions to keep up with the latest trends and techniques in men's grooming. This commitment to excellence is what sets us apart.</p>
+            <a href="barbershop.html#team" class="btn">Meet Our Barbers</a>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div>
+            <p>SHODWE BARBERSHOP - WHERE STYLE MEETS PRECISION</p>
+            <div class="footer-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <div class="copyright">
+                <p>&copy; <script>document.write(new Date().getFullYear())</script> SHODWE Barbershop. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

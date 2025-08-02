@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Barber - Book Appointment</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f5f5f5;
+        }
+        
+        nav {
+            background-color: #000;
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav li {
+            margin: 0 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #ccc;
+        }
+        
+        .main-container {
+            display: flex;
+            flex: 1;
+        }
+        
+        .image-section {
+            flex: 1;
+            background-image: url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            border-right: 5px solid #000;
+        }
+        
+        .content-section {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #555;
+            text-align: center;
+        }
+        
+        .services {
+            margin-bottom: 40px;
+        }
+        
+        .services ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .services li {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: #eee;
+            border-radius: 5px;
+        }
+        
+        .booking-form {
+            display: none;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        button {
+            background-color: #000;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        button:hover {
+            background-color: #333;
+        }
+        
+        .book-now-btn {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .book-now-btn button {
+            width: auto;
+            padding: 15px 40px;
+            font-weight: bold;
+        }
+        
+        .social {
+            text-align: center;
+            margin-top: 30px;
+            font-style: italic;
+        }
+        
+        /* Gallery Styles */
+        .gallery-section {
+            display: none;
+            padding: 40px;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Contacts Styles */
+        .contacts-section {
+            display: none;
+            padding: 40px;
+        }
+        
+        .contact-info {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .contact-info h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .active-section {
+            display: block;
+        }
+       /* Footer Styles */
+    .site-footer {
+        background-color: #222;
+        color: #fff;
+        padding: 50px 0 0;
+        font-family: 'Arial', sans-serif;
+    }
+
+    .footer-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .footer-section {
+        flex: 1;
+        min-width: 250px;
+        margin-bottom: 30px;
+        padding: 0 15px;
+    }
+
+    .footer-section h3 {
+        color: #fff;
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+        position: relative;
+        padding-bottom: 10px;
+    }
+
+    .footer-section h3::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 50px;
+        height: 2px;
+        background: #d4af37; /* Gold accent color */
+    }
+
+    .footer-section p {
+        color: #bbb;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 15px;
+    }
+
+    .social-icon {
+        color: #fff;
+        background: #333;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+        background: #d4af37;
+        transform: translateY(-3px);
+    }
+
+    .footer-section ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer-section ul li {
+        margin-bottom: 10px;
+    }
+
+    .footer-section ul li a {
+        color: #bbb;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .footer-section ul li a:hover {
+        color: #d4af37;
+        padding-left: 5px;
+    }
+
+    .contact-info i, .business-hours i {
+        color: #d4af37;
+        margin-right: 10px;
+        width: 20px;
+        text-align: center;
+    }
+
+    .business-hours span {
+        color: #d4af37;
+    }
+
+    .copyright {
+        background: #111;
+        text-align: center;
+        padding: 20px 0;
+        margin-top: 40px;
+    }
+
+    .copyright p {
+        color: #bbb;
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    .footer-links {
+        margin-top: 10px;
+    }
+
+    .footer-links a {
+        color: #bbb;
+        margin: 0 10px;
+        text-decoration: none;
+        font-size: 0.8rem;
+    }
+
+    .footer-links a:hover {
+        color: #d4af37;
+    }
+
+    @media (max-width: 768px) {
+        .footer-section {
+            flex: 100%;
+            text-align: center;
+        }
+        
+        .footer-section h3::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .social-links {
+            justify-content: center;
+        }
+    }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#" class="nav-link" data-section="home">Your Barber</a></li>
+            <li><a href="#" class="nav-link" data-section="services">Services</a></li>
+            <li><a href="#" class="nav-link" data-section="gallery">Gallery</a></li>
+            <li><a href="#" class="nav-link" data-section="contacts">Contacts</a></li>
+        </ul>
+    </nav>
+    <div class="main-container">
+        <div class="image-section"></div>
+        
+        <!-- Home/Services Section -->
+        <div class="content-section active-section" id="home-section">
+            <h1>YOUR BARBER</h1>
+            <h2>OUR SERVICES</h2>
+            
+            <div class="services">
+                <ul>
+                    <li>Hair Cut - $30</li>
+                    <li>Hair Coloring - $50</li>
+                    <li>Shaving - $20</li>
+                    <li>Hair Care - $40</li>
+                    <li>Beard Trim - $15</li>
+                    <li>Hot Towel Shave - $25</li>
+                </ul>
+            </div>
+            
+            <div class="book-now-btn">
+                <button id="bookNowBtn">BOOK NOW</button>
+            </div>
+            
+            <div class="social">
+                @your-barbershop
+            </div>
+            
+            <div class="booking-form" id="bookingForm">
+                <h2>Book Your Appointment</h2>
+                <form id="appointmentForm" action="save_booking.php" method="POST">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service">Service</label>
+                        <select id="service" name="service" required>
+                            <option value="">Select a service</option>
+                            <option value="Hair Cut">Hair Cut - $30</option>
+                            <option value="Hair Coloring">Hair Coloring - $50</option>
+                            <option value="Shaving">Shaving - $20</option>
+                            <option value="Hair Care">Hair Care - $40</option>
+                            <option value="Beard Trim">Beard Trim - $15</option>
+                            <option value="Hot Towel Shave">Hot Towel Shave - $25</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">Appointment Date</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="time">Available Times</label>
+                        <select id="time" name="time" required>
+                            <option value="">Select a time</option>
+                            <!-- Times will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes">Special Requests</label>
+                        <input type="text" id="notes" name="notes">
+                    </div>
+                    
+                    <button type="submit">Confirm Booking</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Gallery Section -->
+        <div class="gallery-section" id="gallery-section">
+            <h1>OUR GALLERY</h1>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Hairstyle 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Hairstyle 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1534759846116-5799c33ce22a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Hairstyle 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1583864697784-a0efc8379f70?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Hairstyle 4">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1581403341630-a6e0b9d2d257?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Hairstyle 5">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Hairstyle 6">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1595475884562-073c30d45670?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Hairstyle 7">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Hairstyle 8">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1583864697784-a0efc8379f70?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Hairstyle 9">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1596704017254-9757e8d383b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Hairstyle 10">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1596703263825-0c9f3a3de8a4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Hairstyle 11">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Hairstyle 12">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contacts Section -->
+        <div class="contacts-section" id="contacts-section">
+            <h1>CONTACT US</h1>
+            <div class="contact-info">
+                <h3>Your Barber Shop</h3>
+                <p><strong>Address:</strong> 123 Barber Street, Cityville, ST 12345</p>
+                <p><strong>Phone:</strong> (123) 456-7890</p>
+                <p><strong>Email:</strong> info@yourbarber.com</p>
+                <p><strong>Hours:</strong></p>
+                <p>Monday - Friday: 9:00 AM - 7:00 PM</p>
+                <p>Saturday: 9:00 AM - 5:00 PM</p>
+                <p>Sunday: Closed</p>
+                <div class="social" style="margin-top: 20px;">
+                    <p>Follow us on Instagram: @your-barbershop</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="site-footer">
+    <div class="footer-container">
+        <!-- About Section -->
+        <div class="footer-section">
+            <h3>Your Barber</h3>
+            <p>Professional barber services with traditional techniques and modern styles. We make sure you leave looking and feeling your best.</p>
+            <div class="social-links">
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Book Appointment</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <ul class="contact-info">
+                <li><i class="fas fa-map-marker-alt"></i> 123 Barber St, Cityville, ST 12345</li>
+                <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                <li><i class="fas fa-envelope"></i> info@yourbarber.com</li>
+            </ul>
+        </div>
+
+        <!-- Business Hours -->
+        <div class="footer-section">
+            <h3>Opening Hours</h3>
+            <ul class="business-hours">
+                <li>Monday - Friday: <span>9:00 AM - 7:00 PM</span></li>
+                <li>Saturday: <span>9:00 AM - 5:00 PM</span></li>
+                <li>Sunday: <span>Closed</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="copyright">
+        <p>&copy; <span id="year"></span> Your Barber. All Rights Reserved.</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a> | 
+            <a href="#">Terms of Service</a> | 
+            <a href="#">Sitemap</a>
+        </div>
+    </div>
+</footer>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const bookNowBtn = document.getElementById('bookNowBtn');
+            const bookingForm = document.getElementById('bookingForm');
+            const appointmentForm = document.getElementById('appointmentForm');
+            const dateInput = document.getElementById('date');
+            const timeSelect = document.getElementById('time');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = {
+                'home': document.getElementById('home-section'),
+                'services': document.getElementById('home-section'),
+                'gallery': document.getElementById('gallery-section'),
+                'contacts': document.getElementById('contacts-section')
+            };
+            
+            // Navigation handling
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const section = this.getAttribute('data-section');
+                    
+                    // Hide all sections
+                    Object.values(sections).forEach(sec => {
+                        sec.classList.remove('active-section');
+                    });
+                    
+                    // Show selected section
+                    sections[section].classList.add('active-section');
+                    
+                    // If services is clicked, show the services part of home section
+                    if (section === 'services') {
+                        bookingForm.style.display = 'none';
+                        bookNowBtn.style.display = 'block';
+                    }
+                });
+            });
+            
+            // Set minimum date to today
+            const today = new Date();
+            const dd = String(today.getDate()).padStart(2, '0');
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const yyyy = today.getFullYear();
+            dateInput.min = `${yyyy}-${mm}-${dd}`;
+            
+            // Show booking form when "BOOK NOW" is clicked
+            bookNowBtn.addEventListener('click', function() {
+                bookingForm.style.display = 'block';
+                bookNowBtn.style.display = 'none';
+                
+                // Initialize available times for today
+                updateAvailableTimes();
+            });
+            
+            // Update available times when date changes
+            dateInput.addEventListener('change', updateAvailableTimes);
+            
+            function updateAvailableTimes() {
+                // Clear existing options
+                timeSelect.innerHTML = '<option value="">Select a time</option>';
+                
+                // Generate time slots (every 30 minutes from 9AM to 6PM)
+                const startHour = 9;
+                const endHour = 18;
+                const totalSlots = (endHour - startHour) * 2;
+                
+                // Check if selected date is today
+                const selectedDate = new Date(dateInput.value);
+                const now = new Date();
+                const isToday = selectedDate.toDateString() === now.toDateString();
+                
+                for (let i = 0; i < totalSlots; i++) {
+                    const hour = startHour + Math.floor(i / 2);
+                    const minutes = (i % 2) * 30;
+                    const timeString = `${hour.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+                    
+                    // If it's today, don't show past times
+                    if (isToday) {
+                        const currentHour = now.getHours();
+                        const currentMinutes = now.getMinutes();
+                        if (hour < currentHour || (hour === currentHour && minutes < currentMinutes)) {
+                            continue;
+                        }
+                    }
+                    
+                    const option = document.createElement('option');
+                    option.value = timeString;
+                    option.textContent = timeString;
+                    timeSelect.appendChild(option);
+                }
+            }
+            
+            // Handle form submission
+            appointmentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(appointmentForm);
+                
+                // Send data to server using Fetch API
+                fetch('save_booking.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.text())
+                .then(data => {
+                    // Format date for display
+                    const date = document.getElementById('date').value;
+                    const formattedDate = new Date(date).toLocaleDateString('en-US', {
+                        weekday: 'long',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                    
+                    // Create WhatsApp message
+                    const name = document.getElementById('name').value;
+                    const phone = document.getElementById('phone').value;
+                    const service = document.getElementById('service').value;
+                    const time = document.getElementById('time').value;
+                    
+                    const message = `New Barber Shop Appointment:\n\nName: ${name}\nPhone: ${phone}\nService: ${service}\nDate: ${formattedDate}\nTime: ${time}`;
+                    
+                    // Encode message for WhatsApp URL
+                    const encodedMessage = encodeURIComponent(message);
+                    
+                    // Open WhatsApp with the message
+                    window.open(`https://wa.me/?text=${encodedMessage}`, '_blank');
+                    
+                    // Reset form
+                    appointmentForm.reset();
+                    bookingForm.style.display = 'none';
+                    bookNowBtn.style.display = 'block';
+                    
+                    alert('Your appointment has been booked! A WhatsApp message has been prepared for you to send.');
+                    // Auto-update copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('There was an error submitting your booking. Please try again.');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
